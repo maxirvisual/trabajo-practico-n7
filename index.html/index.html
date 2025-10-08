@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Navegación con HTML y CSS — Inicio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Navegación con HTML y CSS</h1>
+
+    <!-- Menú horizontal -->
+    <nav class="main-nav" aria-label="Menú principal">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html">Inicio</a></li>
+        <li class="nav-item"><a href="about.html">Sobre</a></li>
+        <li class="nav-item"><a href="contact.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Lista desordenada (UL) — recetas favoritas</h2>
+      <!-- UL con al menos 5 items y una lista anidada -->
+      <ul class="fancy-ul">
+        <li>Paella
+          <ul>
+            <li>Arroz</li>
+            <li>Mariscos</li>
+            <li>Azafrán</li>
+          </ul>
+        </li>
+        <li>Tortilla de patatas</li>
+        <li>Gazpacho</li>
+        <li>Croquetas</li>
+        <li>Ensalada César</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lista ordenada (OL) — pasos para preparar té</h2>
+      <!-- OL con al menos 5 items y una anidada; usamos contador CSS -->
+      <ol class="steps-ol">
+        <li>Hervir agua</li>
+        <li>Calentar la taza</li>
+        <li>Colocar la bolsita o la hoja
+          <ol>
+            <li>1 cucharadita por taza</li>
+            <li>Si es suelto, usar infusor</li>
+          </ol>
+        </li>
+        <li>Verter el agua</li>
+        <li>Dejar infusionar 3–5 minutos</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Lista de descripciones (DL) — términos</h2>
+      <!-- DL con al menos 5 pares -->
+      <dl class="glossary-dl">
+        <dt>HTML</dt>
+        <dd>Lenguaje de marcado para estructurar páginas web.</dd>
+
+        <dt>CSS</dt>
+        <dd>Hojas de estilo para presentar y maquetar HTML.</dd>
+
+        <dt>Nav</dt>
+        <dd>Elemento semántico para menús de navegación.</dd>
+
+        <dt>Responsive</dt>
+        <dd>Diseño que se adapta a distintos tamaños de pantalla.</dd>
+
+        <dt>Hover</dt>
+        <dd>Estado visual que aparece cuando el cursor está sobre un elemento.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ejemplo: menú horizontal con listas — ejercicio</p>
+  </footer>
+</body>
+</html>
+

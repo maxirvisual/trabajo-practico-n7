@@ -1,0 +1,156 @@
+ /* styles.css - estilos compartidos para las 3 páginas */
+
+/* Reset pequeño */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height: 1.4;
+  padding: 1rem;
+  background: #fbfbfb;
+  color: #222;
+}
+
+/* Header */
+.site-header {
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e6e6e6;
+  padding-bottom: 0.75rem;
+}
+.site-header h1 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+/* Menú horizontal */
+.main-nav { margin-top: 0.5rem; }
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding-left: 0;
+}
+
+/* Cada item del menú */
+.nav-item {
+  position: relative;
+}
+
+/* link estético */
+.nav-item a {
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  transition: transform 160ms ease, background-color 160ms ease;
+  font-weight: 600;
+}
+
+/* Separador ::after entre elementos (excepto el último) */
+.nav-item:not(:last-child)::after {
+  content: "";
+  width: 1px;
+  height: 24px;
+  background: #ddd;
+  position: absolute;
+  right: -0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.9;
+}
+
+/* Hover: cambio de fondo y ligero zoom */
+.nav-item a:hover,
+.nav-item a:focus {
+  background: #0366d6;
+  color: white;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Añadimos un icono con ::before en cada enlace del menú */
+.nav-item a::before {
+  content: "●";
+  margin-right: 0.45rem;
+  opacity: 0.85;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+/* Estilos para listas en contenido */
+main { max-width: 900px; margin-top: 1rem; }
+section { margin-bottom: 1.25rem; }
+h2 { margin-bottom: 0.5rem; font-size: 1rem; }
+
+/* UL personalizado */
+.fancy-ul {
+  list-style: none;
+  padding-left: 1.25rem;
+  counter-reset: recipe;
+}
+.fancy-ul li {
+  margin: 0.45rem 0;
+  position: relative;
+  padding-left: 1.1rem;
+}
+/* Usamos ::before para marcar bullets custom */
+.fancy-ul li::before {
+  content: "🍽";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-2px);
+  font-size: 0.9rem;
+}
+
+/* OL con contador CSS */
+.steps-ol {
+  counter-reset: step;
+  padding-left: 1.5rem;
+}
+.steps-ol > li {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+  position: relative;
+}
+/* número personalizado con ::before */
+.steps-ol > li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero) ".";
+  position: absolute;
+  left: -1.2rem;
+  top: 0;
+  font-weight: 700;
+  width: 2rem;
+  text-align: right;
+}
+
+/* Estilo para lista anidada dentro del ol: formato más pequeño */
+.steps-ol li ol {
+  margin-top: 0.3rem;
+  padding-left: 1.5rem;
+  list-style: lower-alpha;
+}
+
+/* DL estilos */
+.glossary-dl {
+  border-left: 3px solid #efefef;
+  padding-left: 1rem;
+}
+.glossary-dl dt {
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+.glossary-dl dd {
+  margin-left: 0;
+  margin-bottom: 0.5rem;
+  color: #444;
+}
+
+/* Accesibilidad y responsive: menú apilado en pantallas muy pequeñas */
+@media (max-width: 520px) {
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .nav-item:not(:last-child)::after { display: none; }
+  .nav-item a { padding: 0.4rem 0.6rem; }
+}
